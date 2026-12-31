@@ -29,6 +29,7 @@
 | --- | --- | --- |
 | `version` | `string` | 兼容层版本（当前 `0.1.0`） |
 | `pixiVersion` | `string` | 目标 PIXI 版本（语义基准 `4.5.4`） |
+| `mvVersion` | `string` | 目标 RPG Maker MV 版本（`1.6.3`） |
 | `backend` | `{ name, version }` | 当前渲染后端信息（`cocos2d` / `3.14.0`） |
 | `flipY(y, height)` | `number` | Y 坐标翻转：PIXI（y 向下）↔ cc（y 向上），`height - y` |
 | `flipMatrixY(m, height)` | `MatrixLike` | 世界矩阵 y 翻转（无局部偏移的通用情形）：`{a, -b, -c, d, tx, H-ty}`，互逆 |

@@ -1,4 +1,4 @@
-# 路线图与交接清单
+# 路线图
 
 ## 已完成（P0：MV + 保留库所需子集）
 
@@ -15,8 +15,9 @@
 | M9 | FilterManager/MaskManager/StencilManager | WindowLayer/ToneFilter 像素验证 |
 | M10 | 保留库契约 + 双模式端到端（检查点 2） | 完整游戏流程零异常 |
 | M11 | 集成脚本与黄金回归 | 6 截图 0 像素差 |
+| M12 | 中文文档（VitePress） | docs:build |
 
-当前状态：**MV 模板双模式（WebGL/Canvas）完整游戏流程可玩**，
+当前状态：**RPG Maker MV（v1.6.3）项目双模式（WebGL/Canvas）完整游戏流程可玩**，
 标题→地图→菜单→战斗→图片混合→色调→存读档全链路零 JS 异常，
 与原版 PIXI 黄金基线像素级一致。
 
@@ -39,14 +40,14 @@
 - `todos/` 不纳入 git 管理（.gitignore）；
 - 新里程碑开工前先写 todo，完成后删除并更新矩阵/文档。
 
-## 接手清单（新人第一天）
+## 上手步骤
 
 1. 读[简介](/guide/introduction)与[双层架构总览](/architecture/overview)，理解「兼容层不变、后端可升级」；
 2. 跑通[快速开始](/guide/quick-start)：build → test → test:browser → integrate；
-3. 浏览器打开集成后的 Project1，体验双模式（`?canvas`），手工验收：
+3. 浏览器打开集成后的 MV 项目，体验双模式（`?canvas`），浏览器验收：
    F2 FPS、ModeBox、窗口开合、地图 looping、MadeWithMv Splash；
-4. 读[代码地图](/handover/code-map)定位模块，读[调试指南](/handover/debugging)了解怪癖；
-5. 改一处后端代码，跑 `bun run regression` 感受像素回归闭环；
+4. 读[代码地图](/develop/code-map)定位模块，读[调试指南](/develop/debugging)了解怪癖；
+5. 改一处后端代码，跑 `bun run regression` 验证像素回归闭环；
 6. 领取一个 P1 todo，按「todo → 实现 → 测试 → 矩阵 → 删 todo」循环推进。
 
 ## 关键纪律

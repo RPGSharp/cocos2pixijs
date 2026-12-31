@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 /**
  * VitePress 中文文档配置
- * 文档结构：guide（指南）/ architecture（架构）/ compat（兼容矩阵）/ handover（交接）
+ * 文档结构：guide（指南）/ architecture（架构）/ compat（兼容矩阵）/ develop（开发）
  */
 export default defineConfig({
   lang: 'zh-CN',
@@ -13,7 +13,7 @@ export default defineConfig({
       { text: '指南', link: '/guide/introduction' },
       { text: '架构', link: '/architecture/overview' },
       { text: '兼容矩阵', link: '/compat/matrix' },
-      { text: '交接', link: '/handover/code-map' },
+      { text: '开发', link: '/develop/code-map' },
     ],
     sidebar: {
       '/guide/': [
@@ -47,13 +47,13 @@ export default defineConfig({
           ],
         },
       ],
-      '/handover/': [
+      '/develop/': [
         {
-          text: '交接',
+          text: '开发',
           items: [
-            { text: '代码地图', link: '/handover/code-map' },
-            { text: '调试指南与常见陷阱', link: '/handover/debugging' },
-            { text: '路线图与交接清单', link: '/handover/roadmap' },
+            { text: '代码地图', link: '/develop/code-map' },
+            { text: '调试指南与常见陷阱', link: '/develop/debugging' },
+            { text: '路线图', link: '/develop/roadmap' },
           ],
         },
       ],

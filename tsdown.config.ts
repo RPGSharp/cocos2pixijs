@@ -9,7 +9,7 @@ import { defineConfig } from 'tsdown'
  * 2. ESM 产物 dist/index.js + dist/index.d.ts：供现代打包器消费与类型提示。
  *    （tsdown 的 dts 仅支持 ESM/CJS 输出，IIFE 不产出声明文件，故单独一份 ESM 构建。）
  *
- * 默认不压缩，便于人工接手调试；发布时可按需开启 minify。
+ * 默认不压缩，便于调试；发布时可按需开启 minify。
  */
 export default defineConfig([
   {

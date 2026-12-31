@@ -1,10 +1,11 @@
 import { describe, expect, test } from 'bun:test'
-import { backend, cocos2pixi, flipY, pixiVersion, version } from '../../src/extensions'
+import { backend, cocos2pixi, flipY, mvVersion, pixiVersion, version } from '../../src/extensions'
 
 describe('cocos2pixi 扩展命名空间', () => {
   test('版本与后端信息', () => {
     expect(version).toBe('0.1.0')
     expect(pixiVersion).toBe('4.5.4')
+    expect(mvVersion).toBe('1.6.3')
     expect(backend.name).toBe('cocos2d')
   })
 

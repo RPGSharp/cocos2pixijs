@@ -4,23 +4,27 @@
  * 1. WindowLayer.renderWebGL：VoidFilter pushFilter/popFilter + scissor 遮罩，
  *    窗口内容红色、窗口外背景黑色（无错位）；
  * 2. ToneFilter（继承 ColorMatrixFilter）adjustTone 色调链路 + toBGR 通道交换。
- * 依赖 ../Project1（本地）；CI 无该模板时自动跳过。
+ * 依赖 RPG Maker MV 项目（本地，MV_PROJECT 可指定路径）；CI 无该项目时自动跳过。
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
+import { prepareMvFixture, resolveMvProject } from '../../scripts/lib/mv-project.mjs'
 
 const here = path.resolve(fileURLToPath(new URL('.', import.meta.url)))
-const fixture = path.resolve(here, '../fixtures/harness-mv.html')
-const rpgCore = path.resolve(here, '../../../Project1/js/rpg_core.js')
+const mvRoot = resolveMvProject(path.resolve(here, '../../../Project1'))
+const rpgCore = path.join(mvRoot, 'js/rpg_core.js')
+const harness = path.resolve(here, '../fixtures/harness-mv.html')
 
 test('MV WebGL：WindowLayer 滤镜 + scissor 遮罩', async ({ page }) => {
   if (!fs.existsSync(rpgCore)) {
-    test.skip(true, '缺少 ../Project1 模板（CI 环境）')
+    test.skip(true, '缺少 RPG Maker MV 项目（CI 环境）')
 
     return
   }
+
+  const fixture = prepareMvFixture(harness, mvRoot, 'mv-filter-window')
 
   const errors: string[] = []
 
@@ -94,10 +98,12 @@ test('MV WebGL：WindowLayer 滤镜 + scissor 遮罩', async ({ page }) => {
 
 test('MV WebGL：ToneFilter 色调 + ColorMatrixFilter toBGR', async ({ page }) => {
   if (!fs.existsSync(rpgCore)) {
-    test.skip(true, '缺少 ../Project1 模板（CI 环境）')
+    test.skip(true, '缺少 RPG Maker MV 项目（CI 环境）')
 
     return
   }
+
+  const fixture = prepareMvFixture(harness, mvRoot, 'mv-filter-tone')
 
   const errors: string[] = []
 

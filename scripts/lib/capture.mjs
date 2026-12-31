@@ -1,7 +1,7 @@
 /**
  * 黄金基线 / 回归对比共用的截图采集器
  *
- * - HTTP 服务 ../Project1 模板，index.html 按 variant 即时改写：
+ * - HTTP 服务 RPG Maker MV 项目，index.html 按 variant 即时改写：
  *   - original：原始 PIXI（pixi.js）
  *   - compat：cocos2d.js（vendor/）+ cocos2pixi.js（dist/），经 /__compat__/ 注入
  *   改写是幂等的，磁盘上的 index.html 无论是否已被 integrate 都不影响结果。
@@ -10,7 +10,7 @@
  *   再渲染一帧并 toDataURL 取图（同任务内读回，WebGL 无需 preserveDrawingBuffer）。
  * - 采集场景：title（标题）/ map（新游戏地图）/ menu（菜单：snap 背景+窗口+滤镜/scissor）。
  *
- * 仅本地执行（依赖 ../Project1 与已安装的 chromium），不进 CI。
+ * 仅本地执行（依赖 RPG Maker MV 项目与已安装的 chromium），不进 CI。
  */
 import fs from 'node:fs'
 import http from 'node:http'
@@ -18,11 +18,13 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright-core'
 import { toCompatHtml, toOriginalHtml } from './compat-html.mjs'
+import { resolveMvProject } from './mv-project.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 
 export const repoRoot = path.resolve(here, '../..')
-export const projectRoot = path.resolve(repoRoot, '../Project1')
+/** RPG Maker MV 项目根目录（默认兄弟目录，可用 MV_PROJECT 环境变量指定） */
+export const projectRoot = resolveMvProject(path.resolve(repoRoot, '../Project1'))
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -38,10 +40,10 @@ const MIME = {
   '.svg': 'image/svg+xml',
 }
 
-/** 校验本地依赖（MV 模板 / 构建产物），缺失则退出 */
+/** 校验本地依赖（RPG Maker MV 项目 / 构建产物），缺失则退出 */
 export function assertLocalDeps(variant) {
   if (!fs.existsSync(path.join(projectRoot, 'js/rpg_core.js'))) {
-    console.error(`缺少 MV 模板：${projectRoot}（baseline/regression 仅本地执行）`)
+    console.error(`缺少 RPG Maker MV 项目：${projectRoot}（baseline/regression 仅本地执行）`)
     process.exit(1)
   }
 

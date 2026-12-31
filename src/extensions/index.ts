@@ -18,6 +18,9 @@ export const version = '0.1.0'
 /** 目标 PIXI 版本（语义基准） */
 export const pixiVersion = '4.5.4'
 
+/** 目标 RPG Maker MV 版本 */
+export const mvVersion = '1.6.3'
+
 /** 当前渲染后端信息 */
 export const backend = {
   name: 'cocos2d',
@@ -39,6 +42,7 @@ export function getBackend(): RenderBackend {
 export const cocos2pixi = {
   version,
   pixiVersion,
+  mvVersion,
   backend,
   flipY,
   flipMatrixY,

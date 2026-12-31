@@ -6,23 +6,26 @@
  * - HARD_LIGHT：红底 + 蓝源 → 蓝（Cb=1 走 screen 分支）；
  * - 首帧走 root readPixels 分支；_speedUpCustomBlendModes 的 setTimeout
  *   给 stage 挂 VoidFilter 后，次帧走离屏 copyTexSubImage2D 分支，两帧结果一致。
- * 依赖 ../Project1（本地）；CI 无该模板时自动跳过。
+ * 依赖 RPG Maker MV 项目（本地，MV_PROJECT 可指定路径）；CI 无该项目时自动跳过。
  */
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
+import { prepareMvFixture, resolveMvProject } from '../../scripts/lib/mv-project.mjs'
 
 const here = path.resolve(fileURLToPath(new URL('.', import.meta.url)))
-const fixture = path.resolve(here, '../fixtures/harness-mv.html')
-const rpgCore = path.resolve(here, '../../../Project1/js/rpg_core.js')
+const mvRoot = resolveMvProject(path.resolve(here, '../../../Project1'))
+const rpgCore = path.join(mvRoot, 'js/rpg_core.js')
 
 test('MV WebGL：pixi-picture OVERLAY/HARD_LIGHT 逐像素', async ({ page }) => {
   if (!fs.existsSync(rpgCore)) {
-    test.skip(true, '缺少 ../Project1 模板（CI 环境）')
+    test.skip(true, '缺少 RPG Maker MV 项目（CI 环境）')
 
     return
   }
+
+  const fixture = prepareMvFixture(path.resolve(here, '../fixtures/harness-mv.html'), mvRoot, 'mv-picture')
 
   const errors: string[] = []
 

@@ -5,7 +5,7 @@ import { defineConfig } from '@playwright/test'
  *
  * - CI（GitHub runner 无 GPU）使用 SwiftShader 软件 WebGL；
  * - 测试加载 tests/fixtures/ 下的自包含夹具（file:// 协议，经典 <script> 引入）；
- * - 完整 MV 流程验收依赖 ../Project1，仅本地执行（见 scripts/baseline|regression）。
+ * - 完整 MV 流程验收依赖 RPG Maker MV 项目，仅本地执行（见 scripts/baseline|regression）。
  */
 export default defineConfig({
   testDir: './tests/browser',

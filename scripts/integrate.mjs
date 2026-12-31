@@ -1,7 +1,7 @@
 /**
- * M11 集成脚本：把兼容层注入 ../Project1 MV 模板
+ * M11 集成脚本：把兼容层注入 RPG Maker MV 项目
  *
- * 1. 拷贝 vendor/cocos2d.js 与 dist/cocos2pixi.js 到 Project1/js/libs/；
+ * 1. 拷贝 vendor/cocos2d.js 与 dist/cocos2pixi.js 到 MV 项目的 js/libs/；
  * 2. 幂等改写 index.html：仅注释 pixi.js，紧随其后插入两条兼容层脚本，
  *    其余脚本（pixi-tilemap/pixi-picture/rpg_* 等）原样保留；
  * 3. 校验并打印最终加载顺序。
@@ -68,8 +68,8 @@ console.log('\n最终加载顺序：')
 order.forEach((src, i) => console.log(`  ${String(i + 1).padStart(2)}. ${src}`))
 
 if (JSON.stringify(order) !== JSON.stringify(EXPECTED_ORDER)) {
-  console.error('\n加载顺序与预期不符，请人工检查 index.html')
+  console.error('\n加载顺序与预期不符，请检查 index.html')
   process.exit(1)
 }
 
-console.log('\n集成完成：顺序校验通过。浏览器打开 Project1/index.html 即可运行。')
+console.log('\n集成完成：顺序校验通过。浏览器打开 MV 项目的 index.html 即可运行。')

@@ -1,7 +1,7 @@
 /**
  * M10 检查点（二）：双模式完整 MV 端到端
  *
- * 以 HTTP 服务 Project1 模板（注入 cocos2d.js + cocos2pixi.js，仅替换 pixi.js），
+ * 以 HTTP 服务 RPG Maker MV 项目（注入 cocos2d.js + cocos2pixi.js，仅替换 pixi.js），
  * 驱动真实游戏流程：标题 → 新游戏地图行走(ShaderTilemap/Tilemap) → 菜单窗口
  * (滤镜+scissor+Bitmap.snap 背景) → 战斗 → 图片 OVERLAY/HARD_LIGHT → 色调
  * (ToneFilter/ToneSprite) → 存读档。webgl 与 ?canvas 各跑一遍。
@@ -10,7 +10,7 @@
  * - 蓝色图片 NORMAL → (0,0,255)；HARD_LIGHT（Cb=蓝）→ 恒 (0,0,255)；
  * - OVERLAY 期望值由背景像素按公式解析计算（容差 ±3）。
  *
- * 依赖 ../Project1（本地）；CI 无该模板时自动跳过。
+ * 依赖 RPG Maker MV 项目（本地，MV_PROJECT 可指定路径）；CI 无该项目时自动跳过。
  */
 import fs from 'node:fs'
 import http from 'node:http'
@@ -20,9 +20,10 @@ import zlib from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 import { expect, test } from '@playwright/test'
 import { toCompatHtml } from '../../scripts/lib/compat-html.mjs'
+import { resolveMvProject } from '../../scripts/lib/mv-project.mjs'
 
 const here = path.resolve(fileURLToPath(new URL('.', import.meta.url)))
-const projectRoot = path.resolve(here, '../../../Project1')
+const projectRoot = resolveMvProject(path.resolve(here, '../../../Project1'))
 const repoRoot = path.resolve(here, '../..')
 const rpgCore = path.join(projectRoot, 'js/rpg_core.js')
 
@@ -100,7 +101,7 @@ function makeBluePng(): Buffer {
   ])
 }
 
-// ---- 静态服务：Project1 + 兼容层注入 + 测试图片 ----
+// ---- 静态服务：RPG Maker MV 项目 + 兼容层注入 + 测试图片 ----
 
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
@@ -207,7 +208,7 @@ for (const mode of ['webgl', 'canvas'] as const) {
     test.setTimeout(180000)
 
     if (!fs.existsSync(rpgCore)) {
-      test.skip(true, '缺少 ../Project1 模板（CI 环境）')
+      test.skip(true, '缺少 RPG Maker MV 项目（CI 环境）')
 
       return
     }

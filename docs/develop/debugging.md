@@ -1,6 +1,6 @@
 # 调试指南与常见陷阱
 
-接手本项目后，绝大多数问题落在三类：MV 引擎怪癖、PIXI v4 语义怪癖、cc 集成陷阱。
+调试本项目时，绝大多数问题落在三类：MV 引擎怪癖、PIXI v4 语义怪癖、cc 集成陷阱。
 本文汇总已踩过的坑与调试手段。cc 集成陷阱另见[专文](/architecture/cc-integration)。
 
 ## 测试与验证手段
@@ -9,12 +9,12 @@
 bun run typecheck        # 类型检查
 bun run test             # 单元测试（bun test，122 例）
 bun run test:browser     # Playwright 浏览器测试（11 例，SwiftShader 软件 WebGL）
-bun run integrate        # 注入 ../Project1（幂等）
+bun run integrate        # 注入 RPG Maker MV 项目（幂等）
 bun run baseline         # 原版 PIXI 黄金基线（6 截图）
 bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.json
 ```
 
-- 浏览器测试依赖 `../Project1` 的用例在 CI（无模板）自动跳过；
+- 浏览器测试依赖 RPG Maker MV 项目的用例在 CI（无该项目）自动跳过；MV 项目路径可用 `MV_PROJECT` 环境变量指定；
 - `tests/golden/diff/*.png` 是像素差异可视化，`tests/golden/report.json` 是数值报告；
 - 单独调试某个浏览器用例：`bunx playwright test tests/browser/mv-full.spec.ts --headed`。
 
@@ -96,8 +96,8 @@ bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.j
 
 ## 调试工作流
 
-1. 复现：`bun run test:browser` 或集成后浏览器打开 Project1（`?canvas` 切换模式）；
+1. 复现：`bun run test:browser` 或集成后浏览器打开 MV 项目（`?canvas` 切换模式）；
 2. 定位：DevTools 断点 / `page.on('pageerror')` 收集异常；
-3. 对照：以 `../Project1/js/libs/pixi.js` 原版行为为准（[行号对照](/compat/reference-map)）；
+3. 对照：以 MV 自带 PIXI v4.5.4 的原版行为为准（[行号对照](/compat/reference-map)）；
 4. 修复：只改兼容层或后端适配器，不改 MV/保留库；
 5. 验证：单测 → 浏览器测试 → regression 像素对比。

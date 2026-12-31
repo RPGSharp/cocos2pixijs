@@ -1,3 +1,3 @@
-source: ../cocos2djs
+source: https://github.com/RPGSharp/cocos2djs (git submodule: cocos2djs/)
 commit: f8e7afc0
-built: 2026-12-30T22:58:27.875Z
+built: 2026-12-31T05:26:43.305Z

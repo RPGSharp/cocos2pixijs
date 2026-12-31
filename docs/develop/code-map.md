@@ -13,9 +13,10 @@
 | `src/renderers/` | Canvas/WebGL 渲染器与插件 |
 | `src/filters/` `src/extras/` | 滤镜与扩展显示对象 |
 | `src/backend/` | 后端接口与 cocos2d 适配器（唯一触碰 cc 的代码） |
-| `vendor/` | 后端快照（cocos2d.js + cc-types + 许可 + VERSION） |
+| `cocos2djs/` | 后端引擎源码（git submodule，github.com/RPGSharp/cocos2djs） |
+| `vendor/` | 后端快照（cocos2d.js + cc-types + 许可 + VERSION），由 submodule 构建产出 |
 | `tests/unit/` `tests/browser/` `tests/fixtures/` | 单测/浏览器测试/自包含夹具 |
-| `scripts/` | sync-backend/integrate/baseline/regression |
+| `scripts/` | sync-backend/integrate/baseline/regression（`scripts/lib/` 为共用助手） |
 | `todos/` | 阶段任务（git 忽略，完成即删） |
 
 ## todos 机制
@@ -28,7 +29,6 @@
 
 1. 基类一律 ES5 构造函数风格（`.call` 继承兼容）；
 2. API 层禁止 import cc；
-3. 仿写以 `../Project1/js/libs/pixi.js`（v4.5.4）为语义参考，关键行号见计划文件与各 todo。
+3. 仿写以 RPG Maker MV（v1.6.3）自带的 PIXI v4.5.4 为语义参考，关键行号见[仿写参考行号对照](/compat/reference-map)。
 
-> 延伸阅读：[调试指南与常见陷阱](/handover/debugging)、[路线图与交接清单](/handover/roadmap)、
-> [仿写参考行号对照](/compat/reference-map)。
+> 延伸阅读：[调试指南与常见陷阱](/develop/debugging)、[路线图](/develop/roadmap)。

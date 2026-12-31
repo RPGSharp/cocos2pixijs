@@ -1,6 +1,6 @@
 # 保留库契约清单
 
-MV 模板中的 `pixi-tilemap.js` 与 `pixi-picture.js` **原样保留、零改动**。
+RPG Maker MV 项目中的 `pixi-tilemap.js` 与 `pixi-picture.js` **原样保留、零改动**。
 它们自带原生 WebGL 代码，直接在共享 `renderer.gl` 上运行，属于稳定契约面，
 不经过后端抽象。兼容层必须满足下列全部契约（M10 已逐项像素级验证）。
 

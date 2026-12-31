@@ -1,7 +1,7 @@
 # 仿写参考行号对照
 
-兼容层以 **PIXI v4.5.4** 为语义基准，参考文件为 MV 模板自带的
-`../Project1/js/libs/pixi.js`（UMD 打包产物，40318 行，未压缩，含完整 JSDoc）。
+兼容层以 RPG Maker MV（v1.6.3）自带的 **PIXI v4.5.4** 为语义基准，参考文件为
+MV 项目的 `js/libs/pixi.js`（UMD 打包产物，40318 行，未压缩，含完整 JSDoc）。
 
 仿写原则：
 
@@ -116,7 +116,7 @@
 
 | 文件 | 关键符号 | 参考行号 |
 | --- | --- | --- |
-| `../Project1/js/libs/pixi-tilemap.js` | `TileRenderer` / `CompositeRectTileLayer` / `registerPlugin('tilemap')` | 617 起 / 32 / 806 |
-| `../Project1/js/libs/pixi-picture.js` | `PictureShader` / `mapFilterBlendModesToPixi` / `PictureRenderer` / `registerPlugin('picture')` | 34 / 71 / 127 / 394–395 |
+| `js/libs/pixi-tilemap.js`（MV 自带） | `TileRenderer` / `CompositeRectTileLayer` / `registerPlugin('tilemap')` | 617 起 / 32 / 806 |
+| `js/libs/pixi-picture.js`（MV 自带） | `PictureShader` / `mapFilterBlendModesToPixi` / `PictureRenderer` / `registerPlugin('picture')` | 34 / 71 / 127 / 394–395 |
 
 详见[保留库契约清单](/compat/retained-libs)。

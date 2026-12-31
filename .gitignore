@@ -12,6 +12,7 @@ docs/.vitepress/cache/
 # Playwright 测试输出
 test-results/
 playwright-report/
+tests/fixtures/*.local.html
 
 # 黄金基线 / 回归截图（本地生成，体积大，不纳入 git）
 tests/golden/

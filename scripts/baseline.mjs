@@ -1,5 +1,5 @@
 /**
- * M11 黄金基线采集：以原版 PIXI（Project1/js/libs/pixi.js）渲染 MV 模板，
+ * M11 黄金基线采集：以原版 PIXI（MV 项目 js/libs/pixi.js）渲染 RPG Maker MV 项目，
  * 采集 title/map/menu × webgl/canvas 共 6 张确定性截图，作为回归对比基准。
  *
  * 用法：bun run baseline [--out 目录]

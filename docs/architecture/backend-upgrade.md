@@ -41,11 +41,17 @@
 
 ## 升级流程
 
-### 1. 刷新后端快照
+### 1. 更新 submodule 并刷新后端快照
+
+后端引擎源码以 git submodule 引入（`cocos2djs/` → github.com/RPGSharp/cocos2djs）：
 
 ```bash
-bun run sync:backend   # 在 ../cocos2djs 构建并刷新 vendor/（cocos2d.js + cc-types + VERSION + 许可）
+git submodule update --init            # 首次拉取
+cd cocos2djs && git fetch && git checkout <目标提交> && cd ..
+bun run sync:backend                   # 在 submodule 构建并刷新 vendor/（cocos2d.js + cc-types + VERSION + 许可）
 ```
+
+`vendor/VERSION` 记录 submodule 提交号，保证快照可溯源、可复现。
 
 ### 2. 核对 cc 依赖面
 
@@ -66,15 +72,15 @@ bun run typecheck        # 类型（cc-types 快照同步更新）
 bun run test             # 单元测试
 bun run test:browser     # 浏览器契约测试（含双模式 MV 端到端）
 bun run build            # 重新打包
-bun run integrate        # 注入 ../Project1（幂等）
+bun run integrate        # 注入 RPG Maker MV 项目（幂等）
 bun run regression       # 与原版 PIXI 黄金基线像素对比
 ```
 
-若基线缺失或 MV 模板有变，先 `bun run baseline` 重新采集。
+若基线缺失或 MV 项目有变，先 `bun run baseline` 重新采集。
 
-### 4. 手工验收
+### 4. 浏览器验收
 
-浏览器打开集成后的 Project1：F2 FPS 显示、ModeBox、窗口开合、地图 looping、MadeWithMv Splash。
+浏览器打开集成后的 MV 项目：F2 FPS 显示、ModeBox、窗口开合、地图 looping、MadeWithMv Splash。
 
 ## 替换为其他后端
 
@@ -89,9 +95,9 @@ bun run regression       # 与原版 PIXI 黄金基线像素对比
 
 ## 升级检查清单
 
-- [ ] `vendor/VERSION` 与 cc-types 已更新
+- [ ] submodule 提交、`vendor/VERSION` 与 cc-types 已更新
 - [ ] cc-access 清单逐项核对通过
 - [ ] typecheck / 单测 / 浏览器测试全绿
 - [ ] regression 6 截图在容差内（当前基线为 0 像素差）
-- [ ] 手工验收五项通过
+- [ ] 浏览器验收五项通过
 - [ ] 兼容矩阵与本文档同步更新

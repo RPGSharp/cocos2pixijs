@@ -1,0 +1,3 @@
+[submodule "cocos2djs"]
+	path = cocos2djs
+	url = https://github.com/RPGSharp/cocos2djs.git
