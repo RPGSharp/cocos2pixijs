@@ -9,6 +9,9 @@ import { BLEND_MODES } from '../const'
 import { settings } from '../settings'
 import { uid } from '../utils'
 import { defaultValue } from '../glCore/shader'
+import type { RenderTarget as RenderTargetType } from '../renderers/webgl/RenderTarget'
+import type { Matrix as MatrixType } from '../math/Matrix'
+import type { Sprite as SpriteType } from '../display/Sprite'
 
 const SOURCE_KEY_MAP: Record<string, number> = {}
 
@@ -57,9 +60,13 @@ function extractUniformsFromString(string: string): Record<string, { value: unkn
   return uniforms
 }
 
-/** FilterManager 最小契约（M9 完整实现） */
+/** FilterManager 最小契约（M9 完整实现；P1-3 补齐模糊/位移滤镜所需能力） */
 export interface FilterManagerLike {
+  renderer: { gl: WebGLRenderingContext }
   applyFilter(filter: Filter, input: unknown, output: unknown, clear?: boolean): void
+  getRenderTarget(clear?: boolean, resolution?: number): RenderTargetType
+  returnRenderTarget(renderTarget: RenderTargetType): void
+  calculateSpriteMatrix(outputMatrix: MatrixType, sprite: SpriteType): MatrixType
 }
 
 export interface Filter {

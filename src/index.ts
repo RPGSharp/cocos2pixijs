@@ -63,16 +63,25 @@ export { WebGLExtract } from './renderers/webgl/extract/WebGLExtract'
 import { TilingSprite } from './extras/TilingSprite'
 import { AnimatedSprite } from './extras/AnimatedSprite'
 import { BitmapText } from './text/BitmapText'
-import { Filter } from './filters/Filter'
-import { VoidFilter } from './filters/VoidFilter'
+import { FXAAFilter } from './filters/FXAAFilter'
+import { NoiseFilter } from './filters/NoiseFilter'
+import { DisplacementFilter } from './filters/DisplacementFilter'
+import { BlurFilter } from './filters/BlurFilter'
+import { BlurXFilter } from './filters/BlurXFilter'
+import { BlurYFilter } from './filters/BlurYFilter'
 import { ColorMatrixFilter } from './filters/ColorMatrixFilter'
-import { SpriteMaskFilter } from './filters/SpriteMaskFilter'
+import { VoidFilter } from './filters/VoidFilter'
 
 /** extras 命名空间（普通可变对象，插件可追加） */
 export const extras = { TilingSprite, AnimatedSprite, BitmapText }
 
-/** filters 命名空间（普通可变对象，插件可追加） */
-export const filters = { Filter, VoidFilter, ColorMatrixFilter, SpriteMaskFilter }
+/**
+ * filters 命名空间（普通可变对象，插件可追加）
+ * 与原版 v4.5.4 模块 152 完全一致的 8 个成员；
+ * Filter/SpriteMaskFilter 属 core 顶层导出，不在本命名空间（原版语义）。
+ * 注：AlphaFilter 为 v5 新增，v4.5.4 不存在。
+ */
+export const filters = { FXAAFilter, NoiseFilter, DisplacementFilter, BlurFilter, BlurXFilter, BlurYFilter, ColorMatrixFilter, VoidFilter }
 
 /** 工具命名空间（普通可变对象，允许插件追加成员） */
 export const utils = { ...utilsModule }

@@ -32,7 +32,7 @@
 | --- | --- |
 | Text/TextStyle/TextMetrics/BitmapText | ✅ |
 | AnimatedSprite/Ticker/Spritesheet | ✅ |
-| 滤镜全集（Blur/FXAA/Noise/Displacement/Alpha） | ⬜ |
+| 滤镜全集（Blur/BlurX/BlurY/FXAA/Noise/Displacement，filters 命名空间 8 成员对齐；AlphaFilter 不存在于 v4.5.4） | ✅ |
 | interaction/accessibility | ⬜ |
 | mesh（Mesh/Plane/Rope/NineSlicePlane）/particles（ParticleContainer） | ⬜ |
 | prepare/loaders(resource-loader)/deprecation 别名 | ⬜ |

@@ -7,8 +7,8 @@
 
 ```bash
 bun run typecheck        # 类型检查
-bun run test             # 单元测试（bun test，193 例）
-bun run test:browser     # Playwright 浏览器测试（18 例，SwiftShader 软件 WebGL）
+bun run test             # 单元测试（bun test，220 例）
+bun run test:browser     # Playwright 浏览器测试（20 例，SwiftShader 软件 WebGL）
 bun run integrate        # 注入 RPG Maker MV 项目（幂等）
 bun run baseline         # 原版 PIXI 黄金基线（6 截图）
 bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.json
@@ -100,6 +100,11 @@ MadeWithMv 插件的 `Scene_Splash.gotoTitleOrTest` 在进标题前调用
 | currentFrame 得 -0 | AnimatedSprite.currentFrame | `-4 % 4 + 4` 得 -0（`-0 < 0` 为 false）；Object.is 才区分 |
 | textures setter 双回调 | AnimatedSprite.textures | 先 gotoAndStop(0)（按新数组长度回绕旧时间）再 updateTexture()，onFrameChange 可能触发两次 |
 | 分辨率回写共享 baseTexture | Spritesheet._updateResolution | 非 1 分辨率改 baseTexture.resolution 并 update()，影响同 base 的其它纹理采样 |
+| BlurX/Y firstRun 换着色器不换键 | BlurXFilter/BlurYFilter.apply | 首次 apply 按 GL 能力再生成着色器，但 glShaderKey 保持构造时的键（缓存按旧键复用） |
+| BlurX/Y 构造 padding 缺省 4 | BlurXFilter/BlurYFilter 构造 | 直接写 strength（不走 blur 访问器），padding 保持 Filter 缺省 4，blur 赋值才更新为 \|value\|*2 |
+| BlurFilter.blendMode 只作用 Y | BlurFilter.blendMode | get/set 转发 blurYFilter._blendMode（最后一遍） |
+| DisplacementFilter 置 renderable=false | DisplacementFilter 构造 | 构造即把 maskSprite.renderable=false；scale null/undefined→20 |
+| FXAA filterArea 精度不一致 | FXAAFilter 着色器 | 顶点 highp/片元 mediump，严格驱动（SwiftShader）拒绝链接——原版同样失败，非移植缺陷 |
 | ES5 构造函数基类 | 全部基类 | `.call(this)` 继承 + `Object.create(prototype)` 子类化；ES6 class 会破坏 MV 继承 |
 | 可变原始值不导出 | index.ts | `dontSayHello` 等让外部自行创建可写属性 |
 
@@ -126,6 +131,7 @@ MadeWithMv 插件的 `Scene_Splash.gotoTitleOrTest` 在进标题前调用
 | 窗口背景异常 | `Bitmap.snap` → extract（webgl）/`_canvasRenderTarget.canvas`（canvas）路径 |
 | 画面 y 翻转/偏移 | 变换桥接（transform.ts）与 CanvasContextWrapper 缓存 |
 | 插件报 `X is not a constructor` | 基类被写成 ES6 class，或导出为 getter-only 命名空间对象 |
+| FXAA 滤镜报 `getProgramParameter`/链接失败 | filterArea 顶点/片元精度不一致，严格驱动拒绝链接（原版同样失败，见怪癖表） |
 | 回归 diff 超差 | 看 `tests/golden/diff/*.png` 定位区域 → 对照渲染插件/滤镜数学 |
 
 ## 调试工作流

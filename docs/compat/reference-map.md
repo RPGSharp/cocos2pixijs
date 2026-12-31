@@ -133,6 +133,15 @@ MV 项目的 `js/libs/pixi.js`（UMD 打包产物，40318 行，未压缩，含�
 | `src/filters/VoidFilter.ts` | `VoidFilter()` | 33514 |
 | `src/filters/ColorMatrixFilter.ts` | `ColorMatrixFilter()` | 32633 |
 | `src/filters/SpriteMaskFilter.ts` | `SpriteMaskFilter()` | 18609 |
+| `src/filters/BlurFilter.ts` | `BlurFilter()` | 32016-32151 |
+| `src/filters/BlurXFilter.ts` | `BlurXFilter()` | 32193-32317 |
+| `src/filters/BlurYFilter.ts` | `BlurYFilter()` | 32359-32482 |
+| `src/filters/generateBlurFragSource.ts` | `generateFragBlurSource()`（GAUSSIAN_VALUES） | 32484-32529 |
+| `src/filters/generateBlurVertSource.ts` | `generateVertBlurSource()` | 32531-32573 |
+| `src/filters/getMaxBlurKernelSize.ts` | `getMaxKernelSize()` | 32575-32589 |
+| `src/filters/DisplacementFilter.ts` | `DisplacementFilter()` | 33174-33250 |
+| `src/filters/FXAAFilter.ts` | `FXAAFilter()` | 33284-33302 |
+| `src/filters/NoiseFilter.ts` | `NoiseFilter()` | 33418-33480 |
 | `src/filters/filterTransforms.ts` | filterTransforms 模块 | 18696 之前（filters 目录） |
 | `src/renderers/webgl/FilterManager.ts` | `FilterState()` / `FilterManager()` | 18696 / 18720 |
 | `src/renderers/webgl/MaskManager.ts` | `MaskManager()` | 19249 |
@@ -140,6 +149,25 @@ MV 项目的 `js/libs/pixi.js`（UMD 打包产物，40318 行，未压缩，含�
 
 > `FilterManager/MaskManager/StencilManager` 在原版中是内部模块，**不在 PIXI 顶层导出**；
 > 兼容层同样不导出（仅 `SpriteMaskFilter` 顶层导出），与原版一致。
+
+### 滤镜全集（P1-3）导出面与怪癖
+
+`PIXI.filters` 命名空间与原版模块 152（33306-33385 行）完全一致，恰好 8 个成员：
+`FXAAFilter / NoiseFilter / DisplacementFilter / BlurFilter / BlurXFilter / BlurYFilter / ColorMatrixFilter / VoidFilter`。
+`Filter` 与 `SpriteMaskFilter` 属 core 顶层导出，**不在 filters 命名空间**；
+**AlphaFilter 为 v5 新增，v4.5.4 不存在**。三个模糊生成器为内部模块，不进导出面。
+
+- **BlurX/Y firstRun**：首次 apply 按 `MAX_VARYING_VECTORS` 重新生成着色器，
+  但 `glShaderKey` 保持构造时的键（原版语义，着色器缓存按旧键复用）；
+- **BlurX/Y 构造 padding**：构造函数直接写 `strength`（不走 `blur` 访问器），
+  padding 保持 Filter 缺省 4，直到 `blur` 被赋值才更新为 `|value|*2`；
+- **BlurFilter.blendMode** 实际作用于 `blurYFilter._blendMode`（最后一遍）；
+- **strength uniform**：`1/outSize * (outSize/inSize) * strength / passes`（X 按宽、Y 按高）；
+- **DisplacementFilter**：构造即置 `maskSprite.renderable=false`；scale 参数
+  null/undefined → 20；apply 的 ratio 按 `output.destinationFrame.width` 计算；
+- **FXAAFilter 精度怪癖**：`filterArea` 在顶点（highp）/片元（mediump）间精度不一致，
+  严格驱动（如 SwiftShader）拒绝链接——**原版 PIXI 同样失败**（已对照验证），
+  宽容驱动下可正常工作；浏览器测试因此不对 FXAA 做渲染断言。
 
 ## 保留库参考
 
