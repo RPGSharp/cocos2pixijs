@@ -169,6 +169,52 @@ MV 项目的 `js/libs/pixi.js`（UMD 打包产物，40318 行，未压缩，含�
   严格驱动（如 SwiftShader）拒绝链接——**原版 PIXI 同样失败**（已对照验证），
   宽容驱动下可正常工作；浏览器测试因此不对 FXAA 做渲染断言。
 
+## 交互与无障碍
+
+| 兼容层文件 | PIXI 符号 | 参考行号 |
+| --- | --- | --- |
+| `src/interaction/InteractionData.ts` | `InteractionData()` | 33532-33756 |
+| `src/interaction/InteractionEvent.ts` | `InteractionEvent()` | 33756-33841 |
+| `src/interaction/InteractionManager.ts` | `InteractionManager()` | 33841-35601 |
+| `src/interaction/InteractionTrackingData.ts` | `InteractionTrackingData()` | 35601-35777 |
+| `src/interaction/interactiveTarget.ts` | `interactiveTarget` 混入源 | 35829-35946 |
+| `src/interaction/index.ts` | interaction 索引模块 159（5 成员） | 35777-35829 |
+| `src/accessibility/accessibleTarget.ts` | `accessibleTarget` 混入源 | 7809-7867 |
+| `src/accessibility/AccessibilityManager.ts` | `AccessibilityManager()` | 7315-7809 |
+| `src/accessibility/index.ts` | accessibility 索引模块 42（2 成员） | 7867-7892 |
+
+### 交互/无障碍（P1-4）导出面与怪癖
+
+`PIXI.interaction` 命名空间与原版模块 159 完全一致，恰好 5 个成员（顺序一致）：
+`InteractionData / InteractionManager / interactiveTarget / InteractionTrackingData / InteractionEvent`。
+`PIXI.accessibility` 与模块 42 一致，恰好 2 个成员：`accessibleTarget / AccessibilityManager`。
+两个管理器均在模块加载时 `delayMixin(DisplayObject.prototype, …)` 并
+`registerPlugin`（渲染器构造即实例化）；入口在全部模块加载后调用
+`utils.mixins.performMixins()`（原版主入口 40275 行语义）。
+
+- **InteractionManager 构造**：`_deltaTime`/`didMove` 不初始化——首次 update
+  的 `NaN < interactionFrequency` 恒假 → 必然执行（忠实保留）；
+- **事件挂载**：pointer 优先（capture=true）、touch 始终直接监听提供原始数据；
+  mouse 回退路径与原版一致；`mouse.global` 初始 (-999999, -999999)；
+- **processInteractive**：子级逆序优先；`hitArea` 只关闭「父级 interactive 传递」
+  （interactiveParent=false），自身 interactive 的子级仍独立命中；
+  命中后停止后续 hitTest 但继续遍历派发；`interactiveChildren=false` 旁路子树；
+- **click 语义**：仅当 trackedPointers 有 LEFT_DOWN/RIGHT_DOWN 标志才派发
+  click/rightclick；目标≠画布 → *upoutside；touchend 后 over 复位；
+- **数据池**：`releaseInteractionDataForPointerId` 形参个数为 1（原版以 2 参调用，
+  多余实参被忽略）；`_reset` 仅重置 isPrimary；
+- **CocoonJS 怪癖**：mapPositionToPoint 用 `resolution`（而非 1/resolution），
+  configureInteractionEventForDOMEvent 对 touch 再除一次 resolution（双重除）；
+  touch 全局坐标写回事件对象 globalX/globalY；
+- **AccessibilityManager.activate/deactivate**：添加 mousemove 用 capture=true，
+  移除时不带 capture（不对称，监听实际残留——原版怪癖）；
+- **addChild 默认标题**：`'displayObject ' + this.tabIndex`——管理器自身无
+  tabIndex 属性 → 'displayObject undefined'（原版怪癖）；
+- **destroy 笔误**：置 `children[i].div = null`（而非 `_accessibleDiv`，忠实保留）；
+- **updateAccessibleObjects 叶子怪癖**：对无 `children` 的叶子对象（Sprite/Graphics）
+  不做守卫 → TAB 激活后遍历到叶子即抛错——**原版 PIXI 同样抛错**，
+  浏览器对照因此只在纯 Container 场景验证 TAB 流程。
+
 ## 保留库参考
 
 | 文件 | 关键符号 | 参考行号 |

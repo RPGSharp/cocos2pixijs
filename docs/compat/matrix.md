@@ -33,7 +33,8 @@
 | Text/TextStyle/TextMetrics/BitmapText | ✅ |
 | AnimatedSprite/Ticker/Spritesheet | ✅ |
 | 滤镜全集（Blur/BlurX/BlurY/FXAA/Noise/Displacement，filters 命名空间 8 成员对齐；AlphaFilter 不存在于 v4.5.4） | ✅ |
-| interaction/accessibility | ⬜ |
+| interaction（InteractionData/InteractionManager/interactiveTarget/InteractionTrackingData/InteractionEvent，命名空间 5 成员对齐） | ✅ |
+| accessibility（accessibleTarget/AccessibilityManager，命名空间 2 成员对齐） | ✅ |
 | mesh（Mesh/Plane/Rope/NineSlicePlane）/particles（ParticleContainer） | ⬜ |
 | prepare/loaders(resource-loader)/deprecation 别名 | ⬜ |
 
@@ -41,5 +42,4 @@
 
 | 模块 | 原因 |
 | --- | --- |
-| accessibility（P0 阶段） | MV 不使用 PIXI 交互/无障碍，自有 TouchInput；P1 再评估 |
-| interaction（P0 阶段） | 同上 |
+| （暂无） | interaction/accessibility 已于 P1-4 补齐（MV 自有 TouchInput，但原版 pixi.js 同样注册这两个插件，行为保持一致） |

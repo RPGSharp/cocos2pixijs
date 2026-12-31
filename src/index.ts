@@ -17,6 +17,14 @@
  */
 import { cocos2pixi } from './extensions'
 import * as utilsModule from './utils'
+import * as mixins from './utils/mixins'
+import { InteractionData } from './interaction/InteractionData'
+import { InteractionManager } from './interaction/InteractionManager'
+import { interactiveTarget } from './interaction/interactiveTarget'
+import { InteractionTrackingData } from './interaction/InteractionTrackingData'
+import { InteractionEvent } from './interaction/InteractionEvent'
+import { accessibleTarget } from './accessibility/accessibleTarget'
+import { AccessibilityManager } from './accessibility/AccessibilityManager'
 
 // ---- PIXI v4 命名空间（随里程碑逐步补齐） ----
 export * from './const'
@@ -85,6 +93,22 @@ export const filters = { FXAAFilter, NoiseFilter, DisplacementFilter, BlurFilter
 
 /** 工具命名空间（普通可变对象，允许插件追加成员） */
 export const utils = { ...utilsModule }
+
+/**
+ * interaction 命名空间（普通可变对象，插件可追加）
+ * 与原版 v4.5.4 模块 159 完全一致的 5 个成员（顺序一致）。
+ */
+export const interaction = { InteractionData, InteractionManager, interactiveTarget, InteractionTrackingData, InteractionEvent }
+
+/**
+ * accessibility 命名空间（普通可变对象，插件可追加）
+ * 与原版 v4.5.4 模块 42 完全一致的 2 个成员（顺序一致）。
+ */
+export const accessibility = { accessibleTarget, AccessibilityManager }
+
+// 全部模块（含 interaction/accessibility 的 delayMixin 与插件注册）加载完毕后
+// 执行延迟混入（原版主入口语义；deprecation 接入后仍保持在其之后调用）
+mixins.performMixins()
 
 // ---- 扩展全局（副作用赋值，非浏览器环境守卫） ----
 if (typeof window !== 'undefined') {

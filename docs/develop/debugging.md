@@ -7,8 +7,8 @@
 
 ```bash
 bun run typecheck        # 类型检查
-bun run test             # 单元测试（bun test，220 例）
-bun run test:browser     # Playwright 浏览器测试（20 例，SwiftShader 软件 WebGL）
+bun run test             # 单元测试（bun test，285 例）
+bun run test:browser     # Playwright 浏览器测试（23 例，SwiftShader 软件 WebGL）
 bun run integrate        # 注入 RPG Maker MV 项目（幂等）
 bun run baseline         # 原版 PIXI 黄金基线（6 截图）
 bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.json
@@ -105,6 +105,14 @@ MadeWithMv 插件的 `Scene_Splash.gotoTitleOrTest` 在进标题前调用
 | BlurFilter.blendMode 只作用 Y | BlurFilter.blendMode | get/set 转发 blurYFilter._blendMode（最后一遍） |
 | DisplacementFilter 置 renderable=false | DisplacementFilter 构造 | 构造即把 maskSprite.renderable=false；scale null/undefined→20 |
 | FXAA filterArea 精度不一致 | FXAAFilter 着色器 | 顶点 highp/片元 mediump，严格驱动（SwiftShader）拒绝链接——原版同样失败，非移植缺陷 |
+| InteractionManager 首帧必执行 | InteractionManager 构造/update | `_deltaTime`/`didMove` 构造时不初始化，首次 update 的 NaN 比较恒假 → 必然执行 |
+| release 形参个数为 1 | InteractionManager.releaseInteractionDataForPointerId | 原版以 2 参调用，多余实参被忽略；fn.length 保持 1 |
+| CocoonJS touch 双重除 resolution | mapPositionToPoint + configureInteractionEventForDOMEvent | CocoonJS 分支用 resolution（而非 1/resolution），touch 再除一次；globalX/globalY 写回事件对象 |
+| hitArea 不屏蔽 interactive 子级 | InteractionManager.processInteractive | hitArea 只关闭父级 interactive 传递；自身 interactive 的子级仍独立命中 |
+| accessibility deactivate 移除不对称 | AccessibilityManager.deactivate | mousemove 添加 capture=true、移除不带 capture → 监听实际残留（原版怪癖） |
+| addChild 默认标题 undefined | AccessibilityManager.addChild | `'displayObject ' + this.tabIndex`，管理器自身无 tabIndex → 'displayObject undefined' |
+| accessibility destroy 笔误 | AccessibilityManager.destroy | 置 `children[i].div=null`（而非 _accessibleDiv），忠实保留 |
+| updateAccessibleObjects 叶子抛错 | AccessibilityManager.updateAccessibleObjects | 对无 children 的叶子（Sprite/Graphics）不守卫 → TAB 激活后抛错；原版同样抛错，对照测试只用纯 Container 场景 |
 | ES5 构造函数基类 | 全部基类 | `.call(this)` 继承 + `Object.create(prototype)` 子类化；ES6 class 会破坏 MV 继承 |
 | 可变原始值不导出 | index.ts | `dontSayHello` 等让外部自行创建可写属性 |
 
@@ -132,6 +140,8 @@ MadeWithMv 插件的 `Scene_Splash.gotoTitleOrTest` 在进标题前调用
 | 画面 y 翻转/偏移 | 变换桥接（transform.ts）与 CanvasContextWrapper 缓存 |
 | 插件报 `X is not a constructor` | 基类被写成 ES6 class，或导出为 getter-only 命名空间对象 |
 | FXAA 滤镜报 `getProgramParameter`/链接失败 | filterArea 顶点/片元精度不一致，严格驱动拒绝链接（原版同样失败，见怪癖表） |
+| 交互坐标偏移 8px | cocos2d.js 给 body 加了 transform（绝对定位包含块变为 body）+ 默认 margin 8px；测试夹具以 `body.style.margin='0px'` 归一 |
+| TAB 后 `children.length` 报错 | 场景含 Sprite/Graphics 叶子——原版 updateAccessibleObjects 同样抛错（见怪癖表），无障碍遍历只支持 Container 树 |
 | 回归 diff 超差 | 看 `tests/golden/diff/*.png` 定位区域 → 对照渲染插件/滤镜数学 |
 
 ## 调试工作流
