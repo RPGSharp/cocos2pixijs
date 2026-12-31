@@ -1,0 +1,49 @@
+/**
+ * 检测浏览器是否支持新的 Canvas 混合模式（对照 pixi.js 16655-16705 行）
+ *
+ * 用 multiply 混合品红与黄色，检查结果像素是否为红色。
+ */
+
+function createColoredCanvas(color: string): HTMLCanvasElement {
+  const canvas = document.createElement('canvas')
+
+  canvas.width = 6
+  canvas.height = 1
+
+  const context = canvas.getContext('2d')!
+
+  context.fillStyle = color
+  context.fillRect(0, 0, 6, 1)
+
+  return canvas
+}
+
+export function canUseNewCanvasBlendModes(): boolean {
+  if (typeof document === 'undefined') {
+    return false
+  }
+
+  const magenta = createColoredCanvas('#ff00ff')
+  const yellow = createColoredCanvas('#ffff00')
+
+  const canvas = document.createElement('canvas')
+
+  canvas.width = 6
+  canvas.height = 1
+
+  const context = canvas.getContext('2d')!
+
+  context.globalCompositeOperation = 'multiply'
+  context.drawImage(magenta, 0, 0)
+  context.drawImage(yellow, 2, 0)
+
+  const imageData = context.getImageData(2, 0, 1, 1)
+
+  if (!imageData) {
+    return false
+  }
+
+  const data = imageData.data
+
+  return data[0] === 255 && data[1] === 0 && data[2] === 0
+}

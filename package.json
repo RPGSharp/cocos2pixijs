@@ -1,0 +1,49 @@
+{
+  "name": "cocos2pixijs",
+  "version": "0.1.0",
+  "description": "",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/cocos2pixi.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/cocos2pixi.js"
+    }
+  },
+  "files": [
+    "dist",
+    "vendor",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "test": "bun test tests/unit",
+    "test:browser": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs",
+    "sync:backend": "bun scripts/sync-backend.mjs",
+    "integrate": "bun scripts/integrate.mjs",
+    "baseline": "bun scripts/baseline.mjs",
+    "regression": "bun scripts/regression.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "@types/bun": "^1.2.0",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0",
+    "tsdown": "^0.23.13",
+    "typescript": "^6.0.3",
+    "vitepress": "^1.6.4"
+  },
+  "dependencies": {
+    "earcut": "^3.3.0"
+  }
+}

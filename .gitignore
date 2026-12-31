@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+dist/
+
+# 阶段任务清单（一个 todo 一个文件，完成即删；不纳入 git 管理）
+todos/
+
+# VitePress 构建缓存与产物
+docs/.vitepress/dist/
+docs/.vitepress/cache/
+
+# Playwright 测试输出
+test-results/
+playwright-report/
+
+# 黄金基线 / 回归截图（本地生成，体积大，不纳入 git）
+tests/golden/
+
+# 杂项
+*.log
+.DS_Store

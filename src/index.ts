@@ -1,0 +1,77 @@
+/**
+ * cocos2pixi.js 入口
+ *
+ * 双全局：
+ * - window.PIXI：tsdown IIFE 以 globalName='PIXI' 将本模块导出对象挂到全局，
+ *   作为纯 PIXI v4 兼容命名空间（社区插件依赖的稳定语义面）；
+ * - window.cocos2pixi：扩展命名空间，由本文件末尾以副作用显式赋值。
+ *
+ * 重要约定（插件兼容，详见 docs/architecture）：
+ * 1. 不导出会被 MV/插件直接写入的「可变原始值」成员（如 dontSayHello）——
+ *    让对方在命名空间对象上自行创建可写属性，避免打包器 live-binding/getter 问题；
+ * 2. 对象值导出（settings/utils/glCore 等）的属性可变，可被安全写入；
+ *    utils 以展开后的普通对象导出，允许插件追加成员；
+ * 3. 所有基类采用 ES5 构造函数风格（function + prototype），
+ *    以支持 MV 的 `.call(this)` 继承、`Object.create(prototype)` 子类化与原型方法捕获；
+ * 4. API 层禁止 import cc；只有 src/backend/cocos2d/** 触碰 cc（后端可替换）。
+ */
+import { cocos2pixi } from './extensions'
+import * as utilsModule from './utils'
+
+// ---- PIXI v4 命名空间（随里程碑逐步补齐） ----
+export * from './const'
+export { settings } from './settings'
+export * from './math'
+export * from './geometry'
+export { Bounds } from './display/Bounds'
+export { TransformBase } from './display/TransformBase'
+export { Transform } from './display/Transform'
+export { TransformStatic } from './display/TransformStatic'
+export { DisplayObject } from './display/DisplayObject'
+export { Container } from './display/Container'
+export { Sprite } from './display/Sprite'
+export { Graphics } from './display/Graphics'
+export { GraphicsData } from './display/GraphicsData'
+export * from './textures'
+export { glCore } from './glCore'
+export { Shader } from './shader/Shader'
+export { Quad } from './quad/Quad'
+export { ObjectRenderer } from './renderers/webgl/ObjectRenderer'
+export { WebGLManager } from './renderers/webgl/WebGLManager'
+export { SystemRenderer } from './renderers/SystemRenderer'
+export { WebGLRenderer } from './renderers/webgl/WebGLRenderer'
+export { CanvasRenderer } from './renderers/canvas/CanvasRenderer'
+export { CanvasSpriteRenderer } from './renderers/canvas/CanvasSpriteRenderer'
+export { CanvasGraphicsRenderer } from './renderers/canvas/CanvasGraphicsRenderer'
+export { CanvasMaskManager } from './renderers/canvas/CanvasMaskManager'
+export { CanvasRenderTarget } from './renderers/canvas/CanvasRenderTarget'
+export { autoDetectRenderer } from './renderers/autoDetectRenderer'
+export { TilingSprite } from './extras/TilingSprite'
+export { Filter } from './filters/Filter'
+export { VoidFilter } from './filters/VoidFilter'
+export { ColorMatrixFilter } from './filters/ColorMatrixFilter'
+export { SpriteMaskFilter } from './filters/SpriteMaskFilter'
+export { SpriteRenderer } from './renderers/webgl/sprite/SpriteRenderer'
+export { GraphicsRenderer } from './renderers/webgl/graphics/GraphicsRenderer'
+export { TilingSpriteRenderer } from './renderers/webgl/tiling/TilingSpriteRenderer'
+export { WebGLExtract } from './renderers/webgl/extract/WebGLExtract'
+
+import { TilingSprite } from './extras/TilingSprite'
+import { Filter } from './filters/Filter'
+import { VoidFilter } from './filters/VoidFilter'
+import { ColorMatrixFilter } from './filters/ColorMatrixFilter'
+import { SpriteMaskFilter } from './filters/SpriteMaskFilter'
+
+/** extras 命名空间（普通可变对象，插件可追加） */
+export const extras = { TilingSprite }
+
+/** filters 命名空间（普通可变对象，插件可追加） */
+export const filters = { Filter, VoidFilter, ColorMatrixFilter, SpriteMaskFilter }
+
+/** 工具命名空间（普通可变对象，允许插件追加成员） */
+export const utils = { ...utilsModule }
+
+// ---- 扩展全局（副作用赋值，非浏览器环境守卫） ----
+if (typeof window !== 'undefined') {
+  ;(window as unknown as { cocos2pixi: typeof cocos2pixi }).cocos2pixi = cocos2pixi
+}
