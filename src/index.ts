@@ -33,6 +33,7 @@ export { Sprite } from './display/Sprite'
 export { Graphics } from './display/Graphics'
 export { GraphicsData } from './display/GraphicsData'
 export * from './textures'
+export * as ticker from './ticker'
 export { glCore } from './glCore'
 export { Shader } from './shader/Shader'
 export { Quad } from './quad/Quad'
@@ -60,6 +61,7 @@ export { TilingSpriteRenderer } from './renderers/webgl/tiling/TilingSpriteRende
 export { WebGLExtract } from './renderers/webgl/extract/WebGLExtract'
 
 import { TilingSprite } from './extras/TilingSprite'
+import { AnimatedSprite } from './extras/AnimatedSprite'
 import { BitmapText } from './text/BitmapText'
 import { Filter } from './filters/Filter'
 import { VoidFilter } from './filters/VoidFilter'
@@ -67,7 +69,7 @@ import { ColorMatrixFilter } from './filters/ColorMatrixFilter'
 import { SpriteMaskFilter } from './filters/SpriteMaskFilter'
 
 /** extras 命名空间（普通可变对象，插件可追加） */
-export const extras = { TilingSprite, BitmapText }
+export const extras = { TilingSprite, AnimatedSprite, BitmapText }
 
 /** filters 命名空间（普通可变对象，插件可追加） */
 export const filters = { Filter, VoidFilter, ColorMatrixFilter, SpriteMaskFilter }

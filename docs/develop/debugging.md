@@ -7,8 +7,8 @@
 
 ```bash
 bun run typecheck        # 类型检查
-bun run test             # 单元测试（bun test，143 例）
-bun run test:browser     # Playwright 浏览器测试（16 例，SwiftShader 软件 WebGL）
+bun run test             # 单元测试（bun test，193 例）
+bun run test:browser     # Playwright 浏览器测试（18 例，SwiftShader 软件 WebGL）
 bun run integrate        # 注入 RPG Maker MV 项目（幂等）
 bun run baseline         # 原版 PIXI 黄金基线（6 截图）
 bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.json
@@ -78,6 +78,13 @@ MV 项目 `package.json` 的 `"name"` 为空字符串时，新版 NW.js（Chromi
 游戏卡在启动阶段。**验收与调试一律用 HTTP 服务**（`bun run integrate` 后
 任意静态服务器，或浏览器测试内置服务）。
 
+### 10. Splash→Title 重置 frameCount
+
+MadeWithMv 插件的 `Scene_Splash.gotoTitleOrTest` 在进标题前调用
+`DataManager.setupNewGame()`，其中 `Graphics.frameCount = 0`。
+**场景刚切到 `Scene_Title` 的瞬间 frameCount 可能为 0**（首帧尚未渲染）；
+断言渲染帧数前需等待 `frameCount > 0`（mv-startup.spec.ts 已处理）。
+
 ## PIXI v4 语义怪癖（仿写时刻意保留）
 
 这些行为看似 bug，但插件可能依赖，**禁止"顺手修复"**：
@@ -89,6 +96,10 @@ MV 项目 `package.json` 的 `"name"` 为空字符串时，新版 NW.js（Chromi
 | float uniform 恒真比较 | FilterManager.syncUniforms | `value !== uniformData[i]` 对浮点恒真（原版如此） |
 | destroy 置空引用 | StencilManager.destroy | `stencilMaskStack.stencilStack = null`（原版的对象引用写法） |
 | 内部管理器不顶层导出 | PIXI 命名空间 | FilterManager/MaskManager/StencilManager 不在顶层导出，仅 SpriteMaskFilter 导出 |
+| AnimatedSprite 直写 _texture | updateTexture | 不走 Sprite.texture setter，外部设置的宽高在换帧后不保持 |
+| currentFrame 得 -0 | AnimatedSprite.currentFrame | `-4 % 4 + 4` 得 -0（`-0 < 0` 为 false）；Object.is 才区分 |
+| textures setter 双回调 | AnimatedSprite.textures | 先 gotoAndStop(0)（按新数组长度回绕旧时间）再 updateTexture()，onFrameChange 可能触发两次 |
+| 分辨率回写共享 baseTexture | Spritesheet._updateResolution | 非 1 分辨率改 baseTexture.resolution 并 update()，影响同 base 的其它纹理采样 |
 | ES5 构造函数基类 | 全部基类 | `.call(this)` 继承 + `Object.create(prototype)` 子类化；ES6 class 会破坏 MV 继承 |
 | 可变原始值不导出 | index.ts | `dontSayHello` 等让外部自行创建可写属性 |
 

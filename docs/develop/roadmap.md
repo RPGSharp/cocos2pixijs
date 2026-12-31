@@ -30,7 +30,7 @@
 按依赖顺序推进，每项完成后更新[兼容矩阵](/compat/matrix)：
 
 1. ~~**Text/TextStyle/TextMetrics/BitmapText**~~ ✅（P1-1：单测 21 例 + 浏览器像素对比 0 差异）；
-2. **AnimatedSprite/Ticker/Spritesheet**——动画类插件；
+2. ~~**AnimatedSprite/Ticker/Spritesheet**~~ ✅（P1-2：单测 50 例 + 浏览器像素对比 0 差异 + 启动验收三模式全绿）；
 3. **滤镜全集**（Blur/FXAA/Noise/Displacement/Alpha）——画面特效插件；
 4. **interaction/accessibility**——交互类插件（MV 自有 TouchInput，按需评估）；
 5. **mesh（Mesh/Plane/Rope/NineSlicePlane）/particles（ParticleContainer）**——高级渲染插件；

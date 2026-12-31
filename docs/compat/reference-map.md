@@ -87,6 +87,22 @@ MV 项目的 `js/libs/pixi.js`（UMD 打包产物，40318 行，未压缩，含�
 > v4.5.4 导出面：`Text/TextStyle/TextMetrics` 在 PIXI 顶层；`BitmapText` 仅在 `PIXI.extras`。
 > 兼容层差异说明：`TextMetrics._canvas/_context` 由模块加载时创建改为首次访问懒创建（无 DOM 环境可安全导入）。
 
+## 动画（P1）
+
+| 兼容层文件 | PIXI 符号 | 参考行号 |
+| --- | --- | --- |
+| `src/ticker/Ticker.ts` | `ticker.Ticker()`（_tick 26722 / update 26952 / minFPS 27035） | 26611–27051 |
+| `src/ticker/TickerListener.ts` | `TickerListener()`（内部类，不导出；emit 27149 / destroy 27196） | 27067–27225 |
+| `src/ticker/index.ts` | `ticker.shared`（autoStart=true、destroy 空操作保护） | 27227–27305 |
+| `src/textures/Spritesheet.ts` | `Spritesheet()`（BATCH_SIZE 25234 / _updateResolution 25326 / _processFrames 25376 / _nextBatch 25432） | 25233–25472 |
+| `src/extras/AnimatedSprite.ts` | `extras.AnimatedSprite()`（update 29892 / textures setter 30043 / currentFrame 30070） | 29724–30084 |
+
+> v4.5.4 导出面：`Spritesheet` 在 PIXI 顶层（core 13663）；`ticker` 为命名空间（`PIXI.ticker.Ticker/shared`）；
+> `AnimatedSprite` 仅在 `PIXI.extras`（顶层无；`MovieClip` 别名属 deprecation，P1-6 实现）。
+> 怪癖保留：`AnimatedSprite.updateTexture` 直写 `_texture` 不走 Sprite.texture setter（外部设置的宽高不保持）；
+> `currentFrame` 对 -4%4 得 -0；`textures` setter 先 `gotoAndStop(0)`（按新数组回绕）再 `updateTexture()`。
+> `Spritesheet._updateResolution` 非 1 分辨率会回写 baseTexture.resolution 并 update()（共享 baseTexture 时影响后续采样）。
+
 ## 渲染器与插件
 
 | 兼容层文件 | PIXI 符号 | 参考行号 |

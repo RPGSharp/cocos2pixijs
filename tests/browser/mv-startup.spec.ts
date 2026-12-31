@@ -115,6 +115,9 @@ for (const mode of ['auto', 'canvas', 'webgl'] as const) {
 
         // 2. 自然 rAF 循环推进到标题（不手动驱动）
         await waitUntil(() => isScene('Scene_Title'), '标题场景')
+        // MV 在 Splash→Title 时经 setupNewGame 重置 frameCount，
+        // 场景切换瞬间可能尚未渲染第一帧 → 等待自然渲染发生
+        await waitUntil(() => w.Graphics.frameCount > 0, '标题首帧渲染')
         const titleFrames = w.Graphics.frameCount
 
         // 3. 新游戏 → 地图，主循环持续渲染
