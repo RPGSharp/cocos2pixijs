@@ -7,8 +7,8 @@
 
 ```bash
 bun run typecheck        # 类型检查
-bun run test             # 单元测试（bun test，122 例）
-bun run test:browser     # Playwright 浏览器测试（11 例，SwiftShader 软件 WebGL）
+bun run test             # 单元测试（bun test，143 例）
+bun run test:browser     # Playwright 浏览器测试（16 例，SwiftShader 软件 WebGL）
 bun run integrate        # 注入 RPG Maker MV 项目（幂等）
 bun run baseline         # 原版 PIXI 黄金基线（6 截图）
 bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.json
@@ -58,6 +58,26 @@ bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.j
 - 等待场景就绪期间**不推进场景**（只 sleep），避免步数不确定；
 - `SceneManager.resume()` 可恢复主循环。
 
+### 7. _createRenderer 吞异常
+
+`Graphics._createRenderer` 用 try/catch 包裹渲染器构造，失败时静默置
+`_renderer = null`，随后主循环在 `Graphics.render` 抛
+`Cannot read property 'render' of null`。**该报错是症状不是根因**：
+真实异常被吞掉，需手动重放 `new PIXI.WebGLRenderer(...)` / `autoDetectRenderer(...)`
+捕获原始错误（常见于 WebGL 上下文创建失败）。
+
+### 8. NW.js 桌面启动要求非空应用名
+
+MV 项目 `package.json` 的 `"name"` 为空字符串时，新版 NW.js（Chromium 159+ 内核，
+如 0.122）会直接退出、页面脚本完全不执行（无报错弹窗）。
+**桌面测试 play 前把 `"name"` 改为非空**（如项目名）。浏览器 HTTP 方式不受影响。
+
+### 9. file:// 直接打开的限制
+
+`file://` 打开 MV 项目时，渲染器可以创建，但 MV 的 XHR 数据加载被 CORS 拦截，
+游戏卡在启动阶段。**验收与调试一律用 HTTP 服务**（`bun run integrate` 后
+任意静态服务器，或浏览器测试内置服务）。
+
 ## PIXI v4 语义怪癖（仿写时刻意保留）
 
 这些行为看似 bug，但插件可能依赖，**禁止"顺手修复"**：
@@ -86,6 +106,9 @@ bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.j
 
 | 症状 | 首查 |
 | --- | --- |
+| `Cannot read property 'render' of null` | `_createRenderer` 吞了构造异常（见怪癖 7）；手动重放构造捕获真因 |
+| NW.js 双击即退、无画面 | `package.json` 的 `name` 为空（见怪癖 8） |
+| file:// 打开卡在启动 | XHR 被 CORS 拦截，改用 HTTP（见怪癖 9） |
 | 手动渲染全黑 | `_skipCount` 未重置 / 首帧资源上传（渲染两帧） |
 | 混合模式不生效 | 改了精灵而非 `Game_Picture._blendMode`；stage 滤镜未挂（`_speedUpCustomBlendModes` 有 setTimeout） |
 | 色调断言失败 | `tone()` 引用被原地改写，未快照 |
@@ -97,6 +120,8 @@ bun run regression       # 兼容层 vs 基线像素对比 + diff 图 + report.j
 ## 调试工作流
 
 1. 复现：`bun run test:browser` 或集成后浏览器打开 MV 项目（`?canvas` 切换模式）；
+   **项目正常启动是验收底线**：`mv-startup.spec.ts` 以磁盘集成形态验证
+   auto/canvas/webgl 三模式「渲染器创建 → 标题 → 地图 → 菜单 → 存读档」零异常；
 2. 定位：DevTools 断点 / `page.on('pageerror')` 收集异常；
 3. 对照：以 MV 自带 PIXI v4.5.4 的原版行为为准（[行号对照](/compat/reference-map)）；
 4. 修复：只改兼容层或后端适配器，不改 MV/保留库；

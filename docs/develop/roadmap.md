@@ -21,11 +21,15 @@
 标题→地图→菜单→战斗→图片混合→色调→存读档全链路零 JS 异常，
 与原版 PIXI 黄金基线像素级一致。
 
+**验收底线：MV 项目正常启动。** `mv-startup.spec.ts` 以磁盘集成形态（不注入）
+验证 auto/canvas/webgl 三模式「渲染器创建 → 自然 rAF 主循环 → 标题 → 地图 →
+菜单 → 存读档」零异常；启动失败（如 `Graphics._renderer` 为 null）一律视为回归。
+
 ## 待推进（P1：社区插件常用 API，目标 100% 仿写）
 
 按依赖顺序推进，每项完成后更新[兼容矩阵](/compat/matrix)：
 
-1. **Text/TextStyle/TextMetrics/BitmapText**——插件自定义文本的基础；
+1. ~~**Text/TextStyle/TextMetrics/BitmapText**~~ ✅（P1-1：单测 21 例 + 浏览器像素对比 0 差异）；
 2. **AnimatedSprite/Ticker/Spritesheet**——动画类插件；
 3. **滤镜全集**（Blur/FXAA/Noise/Displacement/Alpha）——画面特效插件；
 4. **interaction/accessibility**——交互类插件（MV 自有 TouchInput，按需评估）；

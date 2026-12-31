@@ -13,3 +13,6 @@ export function toCompatHtml(
 
 /** 提取 HTML 中全部脚本 src（按出现顺序） */
 export function listScriptSrcs(html: string): string[]
+
+/** 判断 HTML 是否已处于兼容层集成形态 */
+export function isCompatIntegrated(html: string): boolean

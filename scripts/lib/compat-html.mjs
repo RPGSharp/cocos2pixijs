@@ -83,3 +83,18 @@ export function listScriptSrcs(html) {
 
   return out
 }
+
+/**
+ * 判断 HTML 是否已处于兼容层集成形态（pixi.js 被注释且两条兼容脚本在加载）。
+ * @param {string} html
+ * @returns {boolean}
+ */
+export function isCompatIntegrated(html) {
+  const srcs = listScriptSrcs(html)
+
+  return (
+    !srcs.includes('js/libs/pixi.js') &&
+    srcs.includes('js/libs/cocos2d.js') &&
+    srcs.includes('js/libs/cocos2pixi.js')
+  )
+}
