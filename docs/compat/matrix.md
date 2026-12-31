@@ -30,7 +30,7 @@
 
 | 模块 | 状态 |
 | --- | --- |
-| Text/TextStyle/TextMetrics/BitmapText | ⬜ |
+| Text/TextStyle/TextMetrics/BitmapText | ✅ |
 | AnimatedSprite/Ticker/Spritesheet | ⬜ |
 | 滤镜全集（Blur/FXAA/Noise/Displacement/Alpha） | ⬜ |
 | interaction/accessibility | ⬜ |

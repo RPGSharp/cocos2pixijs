@@ -47,6 +47,9 @@ export { CanvasMaskManager } from './renderers/canvas/CanvasMaskManager'
 export { CanvasRenderTarget } from './renderers/canvas/CanvasRenderTarget'
 export { autoDetectRenderer } from './renderers/autoDetectRenderer'
 export { TilingSprite } from './extras/TilingSprite'
+export { Text } from './text/Text'
+export { TextStyle } from './text/TextStyle'
+export { TextMetrics } from './text/TextMetrics'
 export { Filter } from './filters/Filter'
 export { VoidFilter } from './filters/VoidFilter'
 export { ColorMatrixFilter } from './filters/ColorMatrixFilter'
@@ -57,13 +60,14 @@ export { TilingSpriteRenderer } from './renderers/webgl/tiling/TilingSpriteRende
 export { WebGLExtract } from './renderers/webgl/extract/WebGLExtract'
 
 import { TilingSprite } from './extras/TilingSprite'
+import { BitmapText } from './text/BitmapText'
 import { Filter } from './filters/Filter'
 import { VoidFilter } from './filters/VoidFilter'
 import { ColorMatrixFilter } from './filters/ColorMatrixFilter'
 import { SpriteMaskFilter } from './filters/SpriteMaskFilter'
 
 /** extras 命名空间（普通可变对象，插件可追加） */
-export const extras = { TilingSprite }
+export const extras = { TilingSprite, BitmapText }
 
 /** filters 命名空间（普通可变对象，插件可追加） */
 export const filters = { Filter, VoidFilter, ColorMatrixFilter, SpriteMaskFilter }

@@ -1,7 +1,7 @@
 {
   "name": "cocos2pixijs",
   "version": "0.1.0",
-  "description": "PIXI v4 compatibility layer for RPG Maker MV v1.6.3, powered by a swappable cocos2d.js rendering backend",
+  "description": "",
   "license": "MIT",
   "type": "module",
   "main": "./dist/cocos2pixi.js",
@@ -37,6 +37,7 @@
   "devDependencies": {
     "@playwright/test": "^1.50.0",
     "@types/bun": "^1.2.0",
+    "@types/pngjs": "^6.0.5",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0",
     "tsdown": "^0.23.13",

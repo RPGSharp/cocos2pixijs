@@ -74,6 +74,19 @@ MV 项目的 `js/libs/pixi.js`（UMD 打包产物，40318 行，未压缩，含�
 | `src/textures/TextureTransform.ts` | `TextureTransform()` | 30705 |
 | `src/extras/TilingSprite.ts` | `TilingSprite()` | 30880 |
 
+## 文本（P1）
+
+| 兼容层文件 | PIXI 符号 | 参考行号 |
+| --- | --- | --- |
+| `src/text/TextStyle.ts` | `TextStyle()`（defaultStyle 23281 / 构造 23366 / getColor·areArraysEqual 23994–24049） | 23278–24049 |
+| `src/text/TextMetrics.ts` | `TextMetrics()`（measureText 23015 / wordWrap 23064 / measureFont 23143） | 22978–23265 |
+| `src/text/Text.ts` | `Text()`（updateText 22469 / _generateFillStyle 22750） | 22377–22961 |
+| `src/text/BitmapText.ts` | `extras.BitmapText()`（registerFont 30439 / updateText 30254） | 30133–30672 |
+| `src/utils/index.ts`（trimCanvas） | `trimCanvas()` | 28092 |
+
+> v4.5.4 导出面：`Text/TextStyle/TextMetrics` 在 PIXI 顶层；`BitmapText` 仅在 `PIXI.extras`。
+> 兼容层差异说明：`TextMetrics._canvas/_context` 由模块加载时创建改为首次访问懒创建（无 DOM 环境可安全导入）。
+
 ## 渲染器与插件
 
 | 兼容层文件 | PIXI 符号 | 参考行号 |
